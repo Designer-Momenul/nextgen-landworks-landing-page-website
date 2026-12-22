@@ -58,7 +58,7 @@ To run this project locally on your machine:
 ## 🌐 Live Demo
 
 *(After enabling GitHub Pages in your repository settings, paste your live link below)*  
-🔗 **Live Preview:** `https://github.io`
+🔗 **Live Preview:** ` https://designer-momenul.github.io/nextgen-landworks-landing-page-website/`
 
 ---
 
