@@ -1,0 +1,681 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>NextGen Landworks - Landing Page website</title>
+    <!-- আইকন দেখানোর জন্য Font Awesome CDN -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+	<link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="style.css">
+ 
+</head>
+<body>
+
+    <!-- Navbar শুরু -->
+    <header class="navbar">
+        <div class="nav-container">
+            
+            <!-- কোম্পানির লোগো -->
+            <a href="#" class="logo">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>NextGen <strong>Landworks</strong></span>
+            </a>
+
+            <!-- নেভিগেশন মেনু লিংক -->
+            <nav class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+					   <li><a href="#about" class="nav-link">About Us</a></li>
+                    <li><a href="#services" class="nav-link">Land Services</a></li>
+                 
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <!-- কল টু অ্যাকশন বাটন (CTA) -->
+                <a href="#book-visit" class="cta-btn">Book a Site Visit</a>
+            </nav>
+
+            <!-- মোবাইল হ্যামবার্গার আইকন -->
+            <div class="hamburger" id="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+        </div>
+    </header>
+    <!-- Navbar শেষ -->
+	
+	    <!-- =====================Hero Section শুরু=================== -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-container">
+            
+            <!-- বাম পাশের কন্টেন্ট -->
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fa-solid fa-leaf"></i> Trusted Land Development Partner</span>
+                <h1>Invest in Tomorrow’s <span>Prime Land</span> Today</h1>
+                <p>Discover legally verified residential and commercial plots in rapidly growing locations. Build your dream home or secure a high-return asset with NextGen Landworks.</p>
+                
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn-primary">Explore Projects <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#brochure" class="btn-secondary"><i class="fa-solid fa-download"></i> Download Brochure</a>
+                </div>
+
+                <!-- সংক্ষিপ্ত পরিসংখ্যান (Stats) -->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>15+</h3>
+                        <p>Active Projects</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>1,200+</h3>
+                        <p>Happy Plot Owners</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <p>Verified Documents</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ডান পাশের কুইক ইনকোয়ারি ফর্ম -->
+            <div class="hero-form-card" id="book-visit">
+                <h3>Schedule a Free Site Visit</h3>
+                <p>Fill out the form and our land advisor will contact you shortly.</p>
+                
+                <form id="visitForm">
+                    <div class="input-group">
+                        <input type="text" id="clientName" placeholder="Your Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="tel" id="clientPhone" placeholder="Phone Number" required>
+                    </div>
+                    <div class="input-group">
+                        <select id="plotType" required>
+                            <option value="" disabled selected>Select Plot Category</option>
+                            <option value="residential">Residential Plot (3 / 5 / 10 Katha)</option>
+                            <option value="commercial">Commercial Space</option>
+                            <option value="vip">Lake View / VIP Zone</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="form-submit-btn">Request Call Back</button>
+                </form>
+                <p id="formMessage" class="form-msg"></p>
+            </div>
+
+        </div>
+    </section>
+    <!-- Hero Section শেষ -->
+
+    <!-- ===========================Projects section  design==========================-->
+	    <!-- Projects Section শুরু -->
+    <section class="projects-section" id="projects">
+        <div class="projects-container">
+            
+            <!-- সেকশন হেডার -->
+            <div class="section-header">
+                <span class="section-subtitle">Our Land Portfolio</span>
+                <h2>Explore Our <span>Signature Projects</span></h2>
+                <p>Choose from our ready-to-build completed plots, rapidly developing ongoing projects, or high-potential upcoming ventures.</p>
+            </div>
+
+            <!-- ৩টি ক্যাটাগরি ফিল্টার ট্যাব -->
+            <div class="project-tabs">
+                <button class="tab-btn active" data-filter="all">All Projects</button>
+                <button class="tab-btn" data-filter="completed">Completed Projects</button>
+                <button class="tab-btn" data-filter="ongoing">Ongoing Projects</button>
+                <button class="tab-btn" data-filter="upcoming">Upcoming Projects</button>
+            </div>
+
+            <!-- প্রজেক্ট কার্ড গ্রিড -->
+            <div class="projects-grid">
+
+                <!-- ১. Completed Project -->
+                <div class="project-card" data-category="completed">
+                    <div class="card-image">
+                        <span class="status-badge badge-completed">Completed</span>
+                        <img src="images/image-01.png" alt="NextGen Green Valley">
+                    </div>
+                    <div class="card-content">
+                        <div class="project-location"><i class="fa-solid fa-location-dot"></i> Purbachal East Zone</div>
+                        <h3>NextGen Green Valley</h3>
+                        <p class="project-desc">100% ready residential plots with paved roads, electricity, and immediate handover facility.</p>
+                        <div class="project-meta">
+                            <span><i class="fa-solid fa-ruler-combined"></i> 3, 5 & 10 Katha</span>
+                            <span><i class="fa-solid fa-file-shield"></i> Ready Registry</span>
+                        </div>
+                        <a href="#book-visit" class="card-btn">Book Site Visit <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- ২. Completed Project -->
+                <div class="project-card" data-category="completed">
+                    <div class="card-image">
+                        <span class="status-badge badge-completed">Completed</span>
+                        <img src="images/image-02.png" alt="NextGen Heritage Enclave">
+                    </div>
+                    <div class="card-content">
+                        <div class="project-location"><i class="fa-solid fa-location-dot"></i> Uttara Sector 18 Adjacent</div>
+                        <h3>NextGen Heritage Enclave</h3>
+                        <p class="project-desc">Fully developed gated community where families have already started building their dream homes.</p>
+                        <div class="project-meta">
+                            <span><i class="fa-solid fa-ruler-combined"></i> 5 & 7.5 Katha</span>
+                            <span><i class="fa-solid fa-house-chimney"></i> Handover Done</span>
+                        </div>
+                        <a href="#book-visit" class="card-btn">Book Site Visit <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- ৩. Ongoing Project -->
+                <div class="project-card" data-category="ongoing">
+                    <div class="card-image">
+                        <span class="status-badge badge-ongoing">Ongoing</span>
+                        <img src="images/image-03.png" alt="NextGen Lakeview City">
+                    </div>
+                    <div class="card-content">
+                        <div class="project-location"><i class="fa-solid fa-location-dot"></i> Mawa Expressway Corridor</div>
+                        <h3>NextGen Lakeview City</h3>
+                        <p class="project-desc">Rapidly progressing earthwork and internal road construction with flexible monthly installment plans.</p>
+                        <div class="project-meta">
+                            <span><i class="fa-solid fa-ruler-combined"></i> 3 & 5 Katha</span>
+                            <span><i class="fa-solid fa-calendar-check"></i> Easy EMI</span>
+                        </div>
+                        <a href="#book-visit" class="card-btn">Inquire Now <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- ৪. Ongoing Project -->
+                <div class="project-card" data-category="ongoing">
+                    <div class="card-image">
+                        <span class="status-badge badge-ongoing">Ongoing</span>
+                        <img src="images/image-04.png" alt="NextGen Commercial Hub">
+                    </div>
+                    <div class="card-content">
+                        <div class="project-location"><i class="fa-solid fa-location-dot"></i> Bashundhara Link Road</div>
+                        <h3>NextGen Commercial Hub</h3>
+                        <p class="project-desc">Prime highway-facing commercial plots designed for corporate offices, showrooms, and retail plazas.</p>
+                        <div class="project-meta">
+                            <span><i class="fa-solid fa-ruler-combined"></i> 10 & 20 Katha</span>
+                            <span><i class="fa-solid fa-chart-line"></i> High ROI</span>
+                        </div>
+                        <a href="#book-visit" class="card-btn">Inquire Now <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- ৫. Upcoming Project -->
+                <div class="project-card" data-category="upcoming">
+                    <div class="card-image">
+                        <span class="status-badge badge-upcoming">Upcoming</span>
+                        <img src="images/image-05.png" alt="NextGen Eco Meadows">
+                    </div>
+                    <div class="card-content">
+                        <div class="project-location"><i class="fa-solid fa-location-dot"></i> Gazipur Eco Zone</div>
+                        <h3>NextGen Eco Meadows</h3>
+                        <p class="project-desc">Pre-launch booking open soon for resort-style green plots and weekend farmhouse estates.</p>
+                        <div class="project-meta">
+                            <span><i class="fa-solid fa-ruler-combined"></i> 5, 10 & 20 Katha</span>
+                            <span><i class="fa-solid fa-star"></i> Pre-Launch Offer</span>
+                        </div>
+                        <a href="#book-visit" class="card-btn">Pre-Register <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- ৬. Upcoming Project -->
+                <div class="project-card" data-category="upcoming">
+                    <div class="card-image">
+                        <span class="status-badge badge-upcoming">Upcoming</span>
+                        <img src="images/image-06.png" alt="NextGen Smart Township">
+                    </div>
+                    <div class="card-content">
+                        <div class="project-location"><i class="fa-solid fa-location-dot"></i> Keraniganj Smart City</div>
+                        <h3>NextGen Smart Township</h3>
+                        <p class="project-desc">Modern planned township featuring underground utilities, central park, and educational zone.</p>
+                        <div class="project-meta">
+                            <span><i class="fa-solid fa-ruler-combined"></i> 3 & 5 Katha</span>
+                            <span><i class="fa-solid fa-clock"></i> Launching Soon</span>
+                        </div>
+                        <a href="#book-visit" class="card-btn">Pre-Register <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- Projects Section শেষ -->
+
+	 <!-- =================================About us section design==========================-->
+    <!-- About Us & Why Choose Us Section শুরু -->
+    <section class="about-section" id="about">
+        <div class="about-container">
+
+            <!-- পার্ট ১: About Us (বামে ছবি ও অভিজ্ঞতা ব্যাজ, ডানে বিস্তারিত) -->
+            <div class="about-grid">
+                <div class="about-image-wrapper">
+                    <img src="images/nextgen.png" alt="NextGen Landworks Development">
+                    <div class="experience-badge">
+                        <h3>12+</h3>
+                        <p>Years of Trusted<br>Land Development</p>
+                    </div>
+                </div>
+
+                <div class="about-content">
+                    <span class="section-subtitle">About NextGen Landworks</span>
+                    <h2>Building Sustainable Communities & <span>Secure Investments</span></h2>
+                    <p>At NextGen Landworks, we transform raw, high-potential landscapes into well-planned residential and commercial communities. Our commitment to transparent documentation, modern infrastructure, and timely handover has made us a trusted name in land development.</p>
+                    
+                    <ul class="about-checklist">
+                        <li><i class="fa-solid fa-circle-check"></i> RAJUK & Government Guideline Compliant Masterplans</li>
+                        <li><i class="fa-solid fa-circle-check"></i> 100% Dispute-Free & Verified Land Ownership</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Modern Drainage, Wide Roads & Green Parks</li>
+                    </ul>
+
+                    <a href="#contact" class="about-cta-btn">Consult With Our Experts <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- পার্ট ২: Why Choose Us (৪টি মূল ফিচার কার্ড) -->
+            <div class="why-choose-wrapper" id="services">
+                <div class="why-header">
+                    <span class="section-subtitle">Why Choose Us</span>
+                    <h3>The NextGen Advantage for Smart Investors</h3>
+                </div>
+
+                <div class="features-grid">
+                    <!-- কার্ড ১ -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-file-contract"></i>
+                        </div>
+                        <h4>100% Legal Transparency</h4>
+                        <p>Every plot undergoes strict legal vetting (CS, SA, RS, BS) ensuring hassle-free registration and mutation.</p>
+                    </div>
+
+                    <!-- কার্ড ২ -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </div>
+                        <h4>Prime Growth Locations</h4>
+                        <p>Strategically selected zones near major highways and upcoming urban hubs for maximum appreciation.</p>
+                    </div>
+
+                    <!-- কার্ড ৩ -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                        </div>
+                        <h4>Flexible Payment Plans</h4>
+                        <p>Easy down-payment options with interest-free monthly installments tailored to your financial comfort.</p>
+                    </div>
+
+                    <!-- কার্ড ৪ -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-key"></i>
+                        </div>
+                        <h4>On-Time Plot Handover</h4>
+                        <p>We strictly adhere to our project timelines so you can start building your dream home without delay.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- About Us & Why Choose Us Section শেষ -->
+
+ <!-- ====================================Land services section design==========================-->
+    <!-- Land Services Section শুরু -->
+    <section class="services-section" id="services">
+        <div class="services-container">
+
+            <!-- সেকশন হেডার -->
+            <div class="section-header">
+                <span class="section-subtitle">What We Offer</span>
+                <h2>Comprehensive <span>Land Services</span></h2>
+                <p>From legal verification and master planning to full infrastructure development, we provide end-to-end land solutions for safe investments.</p>
+            </div>
+
+            <!-- ৬টি সার্ভিস কার্ড গ্রিড -->
+            <div class="services-grid">
+
+                <!-- সার্ভিস ১ -->
+                <div class="service-card">
+                    <div class="service-top">
+                        <div class="service-icon"><i class="fa-solid fa-house-chimney-window"></i></div>
+                        <span class="service-num">01</span>
+                    </div>
+                    <h3>Residential Plot Development</h3>
+                    <p>Well-planned eco-friendly residential zones with wide internal roads, utility connections, parks, and community spaces.</p>
+                    <a href="#book-visit" class="service-link">Inquire Service <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <!-- সার্ভিস ২ -->
+                <div class="service-card">
+                    <div class="service-top">
+                        <div class="service-icon"><i class="fa-solid fa-building-columns"></i></div>
+                        <span class="service-num">02</span>
+                    </div>
+                    <h3>Commercial & Industrial Land</h3>
+                    <p>Strategic highway-facing commercial plots ideal for corporate offices, shopping complexes, warehouses, and factories.</p>
+                    <a href="#book-visit" class="service-link">Inquire Service <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <!-- সার্ভিস ৩ -->
+                <div class="service-card">
+                    <div class="service-top">
+                        <div class="service-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <span class="service-num">03</span>
+                    </div>
+                    <h3>Legal Vetting & Documentation</h3>
+                    <p>Complete verification of CS, SA, RS, and BS records, land mutation, registration, and hassle-free ownership transfer.</p>
+                    <a href="#book-visit" class="service-link">Inquire Service <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <!-- সার্ভিস ৪ -->
+                <div class="service-card">
+                    <div class="service-top">
+                        <div class="service-icon"><i class="fa-solid fa-trowel-bricks"></i></div>
+                        <span class="service-num">04</span>
+                    </div>
+                    <h3>Earth Filling & Civil Works</h3>
+                    <p>Modern sand filling, soil compaction, boundary wall construction, and sustainable drainage infrastructure development.</p>
+                    <a href="#book-visit" class="service-link">Inquire Service <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <!-- সার্ভিস ৫ -->
+                <div class="service-card">
+                    <div class="service-top">
+                        <div class="service-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                        <span class="service-num">05</span>
+                    </div>
+                    <h3>Digital Land Survey & Layout</h3>
+                    <p>Precision GPS and Total Station land measurement, plot demarcation, and masterplan layout design by expert engineers.</p>
+                    <a href="#book-visit" class="service-link">Inquire Service <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <!-- সার্ভিস ৬ -->
+                <div class="service-card">
+                    <div class="service-top">
+                        <div class="service-icon"><i class="fa-solid fa-handshake-angle"></i></div>
+                        <span class="service-num">06</span>
+                    </div>
+                    <h3>Joint Venture Land Development</h3>
+                    <p>Profitable partnership opportunities for landowners to transform raw land into high-value planned housing projects.</p>
+                    <a href="#book-visit" class="service-link">Inquire Service <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    <!-- Land Services Section শেষ -->
+
+ <!-- ================================ Contact us section design==========================-->
+	
+	    <!-- Contact Section শুরু -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+
+            <!-- সেকশন হেডার -->
+            <div class="section-header">
+                <span class="section-subtitle">Get In Touch</span>
+                <h2>Connect With Our <span>Land Advisors</span></h2>
+                <p>Have questions about plot prices, installment plans, or legal documents? Reach out to us or visit our corporate office.</p>
+            </div>
+
+            <!-- ২-কলাম কন্টাক্ট গ্রিড -->
+            <div class="contact-wrapper">
+
+                <!-- বাম কলাম: অফিস ও যোগাযোগের তথ্য -->
+                <div class="contact-info-box">
+                    <h3>Corporate Office Information</h3>
+                    <p class="info-intro">Visit us for a one-on-one consultation or schedule a guided transport service to inspect our project sites.</p>
+
+                    <div class="info-list">
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <h4>Head Office</h4>
+                                <p>YOUR COMPANY ADDRESS HERE, XYZ</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                            <div>
+                                <h4>Hotline & Sales</h4>
+                                <p>XXX XXXX-000000<br>+XXXX-00-000000</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <h4>Email Inquiry</h4>
+                                <p>info@example.com<br>sales@example.com</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                            <div>
+                                <h4>Visiting Hours</h4>
+                                <p>Saturday – Thursday: 9:30 AM – 7:00 PM<br>(Friday Site Visits by Appointment)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- সোশ্যাল মিডিয়া লিংক -->
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- ডান কলাম: কন্টাক্ট ফর্ম -->
+                <div class="contact-form-box">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cName">Full Name *</label>
+                                <input type="text" id="cName" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cPhone">Phone Number *</label>
+                                <input type="tel" id="cPhone" placeholder="000-XX-XXXXXX" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cEmail">Email Address</label>
+                                <input type="email" id="cEmail" placeholder="you@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="cSubject">Interested Project / Service *</label>
+                                <select id="cSubject" required>
+                                    <option value="" disabled selected>Choose an option</option>
+                                    <option value="NextGen Green Valley">NextGen Green Valley (Completed)</option>
+                                    <option value="NextGen Lakeview City">NextGen Lakeview City (Ongoing)</option>
+                                    <option value="NextGen Eco Meadows">NextGen Eco Meadows (Upcoming)</option>
+                                    <option value="Joint Venture">Joint Venture Land Development</option>
+                                    <option value="General Inquiry">General Plot Inquiry</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cMessage">Your Message *</label>
+                            <textarea id="cMessage" rows="4" placeholder="Write your preferred plot size (e.g., 3 or 5 Katha) or any questions..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="contact-submit-btn">
+                            Send Message <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                        <p id="contactStatus" class="contact-status"></p>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section শেষ -->
+
+    <!-- Footer Section শুরু -->
+    <footer class="footer-section">
+        <div class="footer-container">
+            <div class="footer-grid">
+
+                <!-- কলাম ১: ব্র্যান্ড পরিচিতি -->
+                <div class="footer-col brand-col">
+                    <a href="#home" class="footer-logo">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>NextGen <strong>Landworks</strong></span>
+                    </a>
+                    <p>Your trusted partner in sustainable land development. We deliver legally verified, eco-friendly residential and commercial plots built for generations.</p>
+                    <div class="footer-badges">
+                        <span><i class="fa-solid fa-shield-halved"></i> REHAB Member</span>
+                        <span><i class="fa-solid fa-certificate"></i> RAJUK Enlisted</span>
+                    </div>
+                </div>
+
+                <!-- কলাম ২: কুইক লিংক -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#projects">All Projects</a></li>
+                        <li><a href="#services">Land Services</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact Advisor</a></li>
+                    </ul>
+                </div>
+
+                <!-- কলাম ৩: আমাদের প্রজেক্টসমূহ -->
+                <div class="footer-col">
+                    <h4>Featured Projects</h4>
+                    <ul class="footer-links">
+                        <li><a href="#projects">NextGen Green Valley</a></li>
+                        <li><a href="#projects">NextGen Heritage Enclave</a></li>
+                        <li><a href="#projects">NextGen Lakeview City</a></li>
+                        <li><a href="#projects">NextGen Commercial Hub</a></li>
+                        <li><a href="#projects">NextGen Eco Meadows</a></li>
+                    </ul>
+                </div>
+
+                <!-- কলাম ৪: নিউজলেটার ও আপডেট -->
+                <div class="footer-col">
+                    <h4>Plot Price Updates</h4>
+                    <p class="newsletter-text">Subscribe to get pre-launch plot offers, price lists, and project progress updates.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" id="newsletterEmail" placeholder="Enter your email" required>
+                        <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                    <p id="newsletterMsg" class="newsletter-msg"></p>
+                </div>
+
+            </div>
+
+            <!-- নিচের কপিরাইট ও ব্যাক টু টপ বার -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 <strong>| NextGen Landworks | Designed by - Coding Design | </strong>. All Rights Reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- স্ক্রল টু টপ বাটন -->
+        <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Back to top">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </footer>
+    <!-- Footer Section শেষ -->
+
+    <!-- NextGen AI Chatbot শুরু -->
+    <div class="chatbot-wrapper">
+        
+        <!-- অ্যানিমেটেড চ্যাটবট টগল বাটন -->
+        <button class="chatbot-toggler" id="chatbotToggler" aria-label="Open AI Assistant">
+            <span class="pulse-ring"></span>
+            <i class="fa-solid fa-robot icon-open"></i>
+            <i class="fa-solid fa-xmark icon-close"></i>
+            <span class="chat-tooltip">Ask NextGen AI</span>
+        </button>
+
+        <!-- চ্যাটবট উইন্ডো -->
+        <div class="chatbot-window" id="chatbotWindow">
+            
+            <!-- চ্যাট হেডার -->
+            <div class="chat-header">
+                <div class="bot-info">
+                    <div class="bot-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                        <span class="online-dot"></span>
+                    </div>
+                    <div>
+                        <h4>NextGen Land AI</h4>
+                        <p>Online • Instant Plot Advisor</p>
+                    </div>
+                </div>
+                <button class="close-chat-btn" id="closeChatBtn" aria-label="Close Chat">
+                    <i class="fa-solid fa-minus"></i>
+                </button>
+            </div>
+
+            <!-- মেসেজ দেখানোর জায়গা -->
+            <div class="chat-body" id="chatBody">
+                <div class="message bot-message">
+                    <div class="msg-bubble">
+                        Assalamu Alaikum! 👋 Welcome to <strong>NextGen Landworks</strong>. How can I assist you with your plot investment today?
+                    </div>
+                </div>
+
+                <!-- কুইক প্রশ্ন চিপস (১ ক্লিকে উত্তর পাওয়ার জন্য) -->
+                <div class="quick-replies" id="quickReplies">
+                    <button class="quick-btn" data-question="Plot sizes & price">Plot Sizes & Price</button>
+                    <button class="quick-btn" data-question="Installment & EMI plan">Installment (EMI)</button>
+                    <button class="quick-btn" data-question="Project locations">Locations</button>
+                    <button class="quick-btn" data-question="Book a site visit">Book Site Visit</button>
+                </div>
+            </div>
+
+            <!-- টাইপিং ইনপুট বক্স -->
+            <form class="chat-footer" id="chatForm">
+                <input type="text" id="chatInput" placeholder="Ask about plots, EMI, location..." autocomplete="off" required>
+                <button type="submit" aria-label="Send Message">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+
+        </div>
+    </div>
+    <!-- NextGen AI Chatbot শেষ -->
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+ <!-- ====================================Home page design==========================-->
+
+ <!-- ====================================Home page design==========================-->
+
+
+
+
+

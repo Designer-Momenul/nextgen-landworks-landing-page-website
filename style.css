@@ -1,0 +1,1724 @@
+/*====================== Navbar  Design==============================*/
+/* গুগল ফন্ট ইম্পোর্ট */
+@import url('https://googleapis.com');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #B399A0;
+    height: 150vh; /* স্ক্রল ইফেক্ট দেখার জন্য */
+}
+
+/* Navbar মেইন স্টাইল */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: #D0D0D0;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+/* স্ক্রল করলে সামান্য শ্যাডো ও প্যাডিং পরিবর্তন হবে */
+.navbar.scrolled {
+    padding: 5px 0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* লোগো ডিজাইন */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 1.5rem;
+    color: #1b4332; /* ডার্ক ফরেস্ট গ্রিন */
+}
+
+.logo i {
+    color: #d4a373; /* আর্দি গোল্ড আইকন */
+    font-size: 1.8rem;
+}
+
+.logo strong {
+    color: #2d6a4f;
+    font-weight: 700;
+}
+
+/* মেনু ও বাটন একসাথে রাখা */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+}
+
+/* মেনু লিংক এবং হোভার অ্যানিমেশন */
+.nav-link {
+    text-decoration: none;
+    color: #333333;
+    font-weight: bold;
+    font-size: 0.95rem;
+    position: relative;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #2d6a4f;
+}
+
+/* নিচে আন্ডারলাইন হোভার ইফেক্ট */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #2d6a4f;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* CTA বাটন ডিজাইন */
+.cta-btn {
+    text-decoration: none;
+    background-color: #1b4332;
+    color: #ffffff;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    border: 2px solid #1b4332;
+}
+
+.cta-btn:hover {
+    background-color: transparent;
+    color: #1b4332;
+}
+
+/* মোবাইল হ্যামবার্গার আইকন (ডেস্কটপে হাইড থাকবে) */
+.hamburger {
+    display: none;
+    font-size: 1.6rem;
+    color: #1b4332;
+    cursor: pointer;
+}
+
+/* রেসপন্সিভ ডিজাইন (ট্যাবলেট ও মোবাইলের জন্য) */
+@media (max-width: 900px) {
+    .hamburger {
+        display: block;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        right: -100%; /* শুরুতে স্ক্রিনের বাইরে থাকবে */
+        width: 260px;
+        height: calc(100vh - 70px);
+        background-color: #ffffff;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 25px;
+        gap: 25px;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.08);
+        transition: right 0.4s ease;
+    }
+
+    /* JavaScript দিয়ে active ক্লাস যোগ হলে মেনু ভেতরে আসবে */
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        width: 100%;
+        gap: 20px;
+    }
+
+    .cta-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+      
+
+/*====================== Hero Section Design==============================*/
+/* Hero Section মেইন স্টাইল */
+.hero {
+    position: relative;
+    min-height: calc(100vh - 75px);
+    background: url('images/hero.png') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 90px 20px;
+}
+
+/* ব্যাকগ্রাউন্ড ইমেজের ওপর ডার্ক গ্রিন ওভারলে যাতে লেখা স্পষ্ট বোঝা যায় */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(20, 54, 38, 0.80) 0%, rgba(27, 67, 50, 0.78) 80%);
+    z-index: 1;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 50px;
+    align-items: center;
+}
+
+/* বাম পাশের টেক্সট ও বাটন */
+.hero-badge {
+    display: inline-block;
+    background-color: rgba(212, 163, 115, 0.2);
+    color: #e9c46a;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 18px;
+    border: 1px solid rgba(233, 196, 106, 0.4);
+}
+
+.hero-content h1 {
+    font-size: 3.1rem;
+    line-height: 1.2;
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    color: #e9c46a; /* গোল্ডেন হাইলাইট */
+}
+
+.hero-content p {
+    color: #e0e7e3;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    max-width: 580px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.btn-primary {
+    background-color: #d4a373;
+    color: #143626;
+    text-decoration: none;
+    padding: 13px 26px;
+    border-radius: 6px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #e9c46a;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 13px 26px;
+    border-radius: 6px;
+    font-weight: 500;
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #ffffff;
+    color: #1b4332;
+}
+
+/* পরিসংখ্যান সেকশন */
+.hero-stats {
+    display: flex;
+    gap: 35px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 25px;
+}
+
+.stat-item h3 {
+    color: #e9c46a;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.stat-item p {
+    color: #cbd5d0;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+/* ডান পাশের ফর্ম কার্ড */
+.hero-form-card {
+    background-color: #ffffff;
+    padding: 35px 30px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.hero-form-card h3 {
+    color: #1b4332;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+
+.hero-form-card p {
+    color: #666666;
+    font-size: 0.9rem;
+    margin-bottom: 22px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #333333;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #2d6a4f;
+}
+
+.form-submit-btn {
+    width: 100%;
+    background-color: #1b4332;
+    color: #ffffff;
+    border: none;
+    padding: 13px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.form-submit-btn:hover {
+    background-color: #2d6a4f;
+}
+
+.form-msg {
+    margin-top: 12px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* রেসপন্সিভ ডিজাইন */
+@media (max-width: 900px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.3rem;
+    }
+
+    .hero-stats {
+        gap: 20px;
+    }
+}
+
+/*====================== Project section Design==============================*/
+/* Projects Section মেইন স্টাইল */
+.projects-section {
+    padding: 85px 20px;
+    background-color: #f4f7f6;
+}
+
+.projects-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* সেকশন হেডার */
+.section-header {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 40px;
+}
+
+.section-subtitle {
+    color: #2d6a4f;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.section-header h2 {
+    font-size: 2.3rem;
+    color: #1b4332;
+    margin-bottom: 12px;
+}
+
+.section-header h2 span {
+    color: #d4a373;
+}
+
+.section-header p {
+    color: #555555;
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+/* ফিল্টার ট্যাব বাটন */
+.project-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 45px;
+}
+
+.tab-btn {
+    padding: 10px 22px;
+    border: 1.5px solid #1b4332;
+    background-color: transparent;
+    color: #1b4332;
+    font-size: 0.92rem;
+    font-weight: 500;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover,
+.tab-btn.active {
+    background-color: #1b4332;
+    color: #ffffff;
+}
+
+/* প্রজেক্ট কার্ড গ্রিড */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* প্রজেক্ট কার্ড ডিজাইন */
+.project-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* হাইড ক্লাস (JavaScript ফিল্টারিংয়ের জন্য) */
+.project-card.hide {
+    display: none;
+}
+
+.card-image {
+    position: relative;
+    height: 215px;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover .card-image img {
+    transform: scale(1.06);
+}
+
+/* স্ট্যাটাস ব্যাজ কালার */
+.status-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #ffffff;
+    z-index: 2;
+}
+
+.badge-completed {
+    background-color: #2d6a4f; /* সবুজ: রেডি প্রজেক্ট */
+}
+
+.badge-ongoing {
+    background-color: #d97706; /* অ্যাম্বার: চলমান প্রজেক্ট */
+}
+
+.badge-upcoming {
+    background-color: #1d4ed8; /* ব্লু: আপকামিং প্রজেক্ট */
+}
+
+/* কার্ড কন্টেন্ট */
+.card-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.project-location {
+    font-size: 0.85rem;
+    color: #d4a373;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.card-content h3 {
+    font-size: 1.25rem;
+    color: #1b4332;
+    margin-bottom: 10px;
+}
+
+.project-desc {
+    font-size: 0.9rem;
+    color: #666666;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.project-meta {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 14px;
+    margin-top: auto;
+    margin-bottom: 18px;
+    border-top: 1px solid #eeeeee;
+    font-size: 0.84rem;
+    color: #444444;
+    font-weight: 500;
+}
+
+.project-meta i {
+    color: #2d6a4f;
+    margin-right: 5px;
+}
+
+.card-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px;
+    background-color: #f0f5f2;
+    color: #1b4332;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: all 0.3s ease;
+}
+
+.card-btn:hover {
+    background-color: #1b4332;
+    color: #ffffff;
+}
+
+/* রেসপন্সিভ ডিজাইন */
+@media (max-width: 960px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header h2 {
+        font-size: 1.9rem;
+    }
+}
+
+/*====================== About us section Design==============================*/
+/* About Us & Why Choose Us মেইন স্টাইল */
+.about-section {
+    padding: 90px 20px;
+    background-color: #ffffff;
+}
+
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* পার্ট ১: About Grid */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 55px;
+    align-items: center;
+    margin-bottom: 85px;
+}
+
+.about-image-wrapper {
+    position: relative;
+}
+
+.about-image-wrapper img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ছবির কোণায় অভিজ্ঞতার ব্যাজ */
+.experience-badge {
+    position: absolute;
+    bottom: -22px;
+    right: -22px;
+    background-color: #1b4332;
+    color: #ffffff;
+    padding: 22px 26px;
+    border-radius: 12px;
+    border-left: 5px solid #d4a373;
+    box-shadow: 0 10px 25px rgba(27, 67, 50, 0.25);
+}
+
+.experience-badge h3 {
+    font-size: 2rem;
+    color: #e9c46a;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.experience-badge p {
+    font-size: 0.85rem;
+    color: #e0e7e3;
+    line-height: 1.4;
+}
+
+.about-content h2 {
+    font-size: 2.2rem;
+    color: #1b4332;
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
+
+.about-content h2 span {
+    color: #d4a373;
+}
+
+.about-content p {
+    color: #555555;
+    font-size: 0.98rem;
+    line-height: 1.75;
+    margin-bottom: 24px;
+}
+
+.about-checklist {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.about-checklist li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    color: #333333;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.about-checklist i {
+    color: #2d6a4f;
+    font-size: 1.15rem;
+}
+
+.about-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #1b4332;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 13px 26px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.about-cta-btn:hover {
+    background-color: #2d6a4f;
+    transform: translateY(-2px);
+}
+
+/* পার্ট ২: Why Choose Us */
+.why-choose-wrapper {
+    background-color: #f4f7f6;
+    padding: 55px 40px;
+    border-radius: 16px;
+}
+
+.why-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.why-header h3 {
+    font-size: 1.9rem;
+    color: #1b4332;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.feature-card {
+    background-color: #ffffff;
+    padding: 28px 22px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-bottom-color: #d4a373;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.feature-icon {
+    width: 52px;
+    height: 52px;
+    background-color: #e8f1ec;
+    color: #1b4332;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 18px;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    background-color: #1b4332;
+    color: #e9c46a;
+}
+
+.feature-card h4 {
+    font-size: 1.1rem;
+    color: #1b4332;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    font-size: 0.88rem;
+    color: #666666;
+    line-height: 1.6;
+}
+
+/* রেসপন্সিভ ডিজাইন */
+@media (max-width: 960px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .experience-badge {
+        right: 15px;
+        bottom: -15px;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .why-choose-wrapper {
+        padding: 40px 20px;
+    }
+
+    .about-content h2 {
+        font-size: 1.85rem;
+    }
+}
+
+/*====================== Land services section Design==============================*/
+/* Land Services Section মেইন স্টাইল */
+.services-section {
+    padding: 90px 20px;
+    background-color: #f4f7f6;
+}
+
+.services-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* সার্ভিস কার্ড ডিজাইন */
+.service-card {
+    background-color: #ffffff;
+    padding: 34px 28px;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid transparent;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.35s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-top-color: #d4a373;
+    box-shadow: 0 14px 30px rgba(27, 67, 50, 0.12);
+}
+
+/* কার্ডের উপরের আইকন ও নম্বর */
+.service-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.service-icon {
+    width: 58px;
+    height: 58px;
+    background-color: #e8f1ec;
+    color: #1b4332;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all 0.35s ease;
+}
+
+.service-card:hover .service-icon {
+    background-color: #1b4332;
+    color: #e9c46a;
+}
+
+.service-num {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #e5ece8;
+    transition: color 0.35s ease;
+}
+
+.service-card:hover .service-num {
+    color: #d4a373;
+}
+
+.service-card h3 {
+    font-size: 1.22rem;
+    color: #1b4332;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    font-size: 0.92rem;
+    color: #666666;
+    line-height: 1.65;
+    margin-bottom: 22px;
+    flex-grow: 1;
+}
+
+/* কার্ডের নিচের লিংক */
+.service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #2d6a4f;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: gap 0.3s ease, color 0.3s ease;
+}
+
+.service-link:hover {
+    color: #1b4332;
+    gap: 12px;
+}
+
+/* রেসপন্সিভ ডিজাইন */
+@media (max-width: 960px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/*====================== Contact section Design==============================*/
+/* Contact Section মেইন স্টাইল */
+.contact-section {
+    padding: 90px 20px;
+    background-color: #ffffff;
+}
+
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 0.95fr 1.25fr;
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e5ece8;
+}
+
+/* বাম পাশের অফিস ইনফো কার্ড (Dark Forest Green থিম) */
+.contact-info-box {
+    background: linear-gradient(145deg, #1b4332 0%, #143626 100%);
+    color: #ffffff;
+    padding: 45px 38px;
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-info-box h3 {
+    font-size: 1.5rem;
+    color: #e9c46a;
+    margin-bottom: 12px;
+}
+
+.info-intro {
+    font-size: 0.92rem;
+    color: #d8e2dc;
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 35px;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.info-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    background-color: rgba(212, 163, 115, 0.18);
+    color: #e9c46a;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+.info-item h4 {
+    font-size: 1rem;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.info-item p {
+    font-size: 0.88rem;
+    color: #cbd5d0;
+    line-height: 1.5;
+}
+
+/* সোশ্যাল আইকন */
+.social-links {
+    margin-top: auto;
+    display: flex;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.social-links a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background-color: #d4a373;
+    color: #143626;
+    transform: translateY(-3px);
+}
+
+/* ডান পাশের ফর্ম বক্স */
+.contact-form-box {
+    padding: 45px 40px;
+    background-color: #ffffff;
+}
+
+.contact-form-box h3 {
+    font-size: 1.5rem;
+    color: #1b4332;
+    margin-bottom: 24px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #dce3df;
+    border-radius: 8px;
+    font-size: 0.94rem;
+    color: #333333;
+    background-color: #fafcfb;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #2d6a4f;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+}
+
+.contact-submit-btn {
+    background-color: #1b4332;
+    color: #ffffff;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.contact-submit-btn:hover {
+    background-color: #2d6a4f;
+    transform: translateY(-2px);
+}
+
+.contact-status {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* রেসপন্সিভ ডিজাইন */
+@media (max-width: 920px) {
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .contact-info-box,
+    .contact-form-box {
+        padding: 32px 22px;
+    }
+}
+
+/*====================== Footer section Design==============================*/
+/* স্মুথ স্ক্রলিং (পুরো পেজের জন্য) */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Footer Section মেইন স্টাইল */
+.footer-section {
+    background-color: #112d20; /* ডিপ ফরেস্ট গ্রিন */
+    color: #d8e2dc;
+    padding: 75px 20px 25px;
+    position: relative;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 1fr 1.2fr;
+    gap: 40px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ব্র্যান্ড কলাম */
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin-bottom: 16px;
+}
+
+.footer-logo i {
+    color: #e9c46a;
+    font-size: 1.75rem;
+}
+
+.footer-logo strong {
+    color: #e9c46a;
+}
+
+.brand-col p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #b7c7be;
+    margin-bottom: 20px;
+}
+
+.footer-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-badges span {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #e9c46a;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(233, 196, 106, 0.25);
+}
+
+/* ফুটার হেডিং ও লিংক */
+.footer-col h4 {
+    color: #ffffff;
+    font-size: 1.12rem;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 35px;
+    height: 2px;
+    background-color: #d4a373;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 11px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #b7c7be;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: #e9c46a;
+    transform: translateX(5px);
+}
+
+/* নিউজলেটার ফর্ম */
+.newsletter-text {
+    font-size: 0.88rem;
+    color: #b7c7be;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.newsletter-form {
+    display: flex;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.newsletter-form input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 10px 12px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.newsletter-form input::placeholder {
+    color: #9cb0a5;
+}
+
+.newsletter-form button {
+    background-color: #d4a373;
+    color: #112d20;
+    border: none;
+    padding: 0 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.newsletter-form button:hover {
+    background-color: #e9c46a;
+}
+
+.newsletter-msg {
+    font-size: 0.82rem;
+    margin-top: 8px;
+    color: #e9c46a;
+}
+
+/* নিচের কপিরাইট বার */
+.footer-bottom {
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 0.88rem;
+    color: #9cb0a5;
+}
+
+.footer-legal {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-legal a {
+    color: #9cb0a5;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-legal a:hover {
+    color: #e9c46a;
+}
+
+/* ফ্লোটিং Back to Top বাটন */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 44px;
+    height: 44px;
+    background-color: #d4a373;
+    color: #112d20;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.scroll-top-btn.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.scroll-top-btn:hover {
+    background-color: #e9c46a;
+    transform: translateY(-4px);
+}
+
+/* রেসপন্সিভ ডিজাইন */
+@media (max-width: 960px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 580px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/*====================== Chatbot section Design==============================*/
+/* আগের Scroll to Top বাটনটিকে চ্যাটবটের উপরে রাখা যাতে ওভারল্যাপ না হয় */
+.scroll-top-btn {
+    bottom: 98px;
+    right: 28px;
+    width: 40px;
+    height: 40px;
+}
+
+/* Chatbot মেইন কন্টেইনার */
+.chatbot-wrapper {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1100;
+}
+
+/* অ্যানিমেটেড চ্যাটবট বাটন */
+.chatbot-toggler {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+    color: #e9c46a;
+    border: 2px solid #d4a373;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 8px 25px rgba(27, 67, 50, 0.35);
+    animation: floatBounce 3s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.chatbot-toggler:hover {
+    transform: scale(1.08);
+}
+
+/* বাটনের চারপাশে পালস (Pulse) তরঙ্গ অ্যানিমেশন */
+.pulse-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid #d4a373;
+    animation: pulseWave 2s infinite;
+    pointer-events: none;
+}
+
+/* বাটনের বাম পাশে ভাসমান টুলটিপ */
+.chat-tooltip {
+    position: absolute;
+    right: 72px;
+    background-color: #1b4332;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-right: 3px solid #d4a373;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.chatbot-toggler:hover .chat-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ওপেন ও ক্লোজ আইকন পরিবর্তন */
+.chatbot-toggler .icon-close {
+    display: none;
+}
+
+.chatbot-wrapper.active .chatbot-toggler {
+    animation: none; /* চ্যাট খোলা থাকলে বাউন্স বন্ধ থাকবে */
+}
+
+.chatbot-wrapper.active .pulse-ring,
+.chatbot-wrapper.active .chat-tooltip {
+    display: none;
+}
+
+.chatbot-wrapper.active .icon-open {
+    display: none;
+}
+
+.chatbot-wrapper.active .icon-close {
+    display: block;
+}
+
+/* চ্যাটবট পপ-আপ উইন্ডো */
+.chatbot-window {
+    position: absolute;
+    bottom: 75px;
+    right: 0;
+    width: 350px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+    border: 1px solid #e0e7e3;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.85) translateY(20px);
+    transform-origin: bottom right;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.chatbot-wrapper.active .chatbot-window {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    pointer-events: auto;
+}
+
+/* চ্যাট হেডার */
+.chat-header {
+    background: linear-gradient(135deg, #1b4332 0%, #143626 100%);
+    color: #ffffff;
+    padding: 15px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bot-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bot-avatar {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(212, 163, 115, 0.2);
+    color: #e9c46a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.online-dot {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 10px;
+    height: 10px;
+    background-color: #22c55e;
+    border: 2px solid #143626;
+    border-radius: 50%;
+}
+
+.bot-info h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.bot-info p {
+    font-size: 0.75rem;
+    color: #cbd5d0;
+}
+
+.close-chat-btn {
+    background: transparent;
+    border: none;
+    color: #cbd5d0;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.3s ease;
+}
+
+.close-chat-btn:hover {
+    color: #e9c46a;
+}
+
+/* চ্যাট বডি ও মেসেজ বাবল */
+.chat-body {
+    height: 310px;
+    padding: 18px;
+    overflow-y: auto;
+    background-color: #f4f7f6;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message {
+    display: flex;
+    max-width: 82%;
+}
+
+.bot-message {
+    align-self: flex-start;
+}
+
+.user-message {
+    align-self: flex-end;
+}
+
+.msg-bubble {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.bot-message .msg-bubble {
+    background-color: #ffffff;
+    color: #333333;
+    border-bottom-left-radius: 2px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.user-message .msg-bubble {
+    background-color: #1b4332;
+    color: #ffffff;
+    border-bottom-right-radius: 2px;
+}
+
+/* টাইপিং ইন্ডিকেটর অ্যানিমেশন */
+.typing-indicator {
+    display: flex;
+    gap: 4px;
+    padding: 12px 16px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    width: fit-content;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.typing-indicator span {
+    width: 7px;
+    height: 7px;
+    background-color: #2d6a4f;
+    border-radius: 50%;
+    animation: typingDots 1.2s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+/* কুইক রিপ্লাই বাটন */
+.quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 4px;
+}
+
+.quick-btn {
+    background-color: #e8f1ec;
+    color: #1b4332;
+    border: 1px solid #c5dcd0;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.quick-btn:hover {
+    background-color: #1b4332;
+    color: #ffffff;
+}
+
+/* চ্যাট ফুটার ইনপুট */
+.chat-footer {
+    display: flex;
+    padding: 10px 12px;
+    background-color: #ffffff;
+    border-top: 1px solid #e5ece8;
+    gap: 8px;
+}
+
+.chat-footer input {
+    flex: 1;
+    border: 1px solid #dce3df;
+    border-radius: 20px;
+    padding: 9px 15px;
+    font-size: 0.88rem;
+    outline: none;
+}
+
+.chat-footer input:focus {
+    border-color: #2d6a4f;
+}
+
+.chat-footer button {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #1b4332;
+    color: #e9c46a;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.chat-footer button:hover {
+    background-color: #2d6a4f;
+}
+
+/* Keyframe অ্যানিমেশনসমূহ */
+@keyframes pulseWave {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.65); opacity: 0; }
+}
+
+@keyframes floatBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes typingDots {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+}
+
+/* মোবাইল রেসপন্সিভ */
+@media (max-width: 450px) {
+    .chatbot-window {
+        width: calc(100vw - 36px);
+        right: -7px;
+    }
+}
